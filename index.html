@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Phuc Ta — Finance Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --yellow: #FFD447;
+      --coral: #FF6B6B;
+      --teal: #00C9A7;
+      --navy: #0D1B2A;
+      --cream: #FFFDF4;
+      --mint: #E8FFF8;
+      --card-bg: #ffffff;
+      --text: #0D1B2A;
+      --muted: #6B7280;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Barlow', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(255,253,244,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--navy);
+    }
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800; font-size: 1.4rem;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--coral); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-family: 'Barlow', sans-serif;
+      font-weight: 500; font-size: 0.95rem;
+      color: var(--navy); text-decoration: none;
+      position: relative;
+      transition: color 0.2s;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: var(--coral);
+      transition: width 0.25s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 6rem 4rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-shape {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .shape1 { width: 500px; height: 500px; background: var(--yellow); top: -100px; right: -100px; animation: float 8s ease-in-out infinite; }
+    .shape2 { width: 350px; height: 350px; background: var(--teal); bottom: -80px; left: -80px; animation: float 10s ease-in-out infinite reverse; }
+    .shape3 { width: 200px; height: 200px; background: var(--coral); top: 50%; right: 30%; animation: float 6s ease-in-out infinite 2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-30px) rotate(5deg); }
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 700px; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--navy);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 0.8rem;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      border: 2px solid var(--navy);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(3.5rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -2px;
+      color: var(--navy);
+      animation: fadeUp 0.6s ease 0.1s both;
+    }
+    .hero-name .highlight {
+      color: var(--coral);
+      position: relative;
+    }
+    .hero-name .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 4px; left: 0; right: 0;
+      height: 6px;
+      background: var(--yellow);
+      z-index: -1;
+      border-radius: 2px;
+    }
+    .hero-subtitle {
+      font-size: 1.25rem;
+      font-weight: 300;
+      color: var(--muted);
+      margin: 1.5rem 0 2.5rem;
+      line-height: 1.6;
+      max-width: 520px;
+      animation: fadeUp 0.6s ease 0.2s both;
+    }
+    .hero-subtitle strong { color: var(--navy); font-weight: 500; }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.6s ease 0.3s both; }
+    .btn-primary {
+      background: var(--navy);
+      color: white;
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid var(--navy);
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--coral); border-color: var(--coral); transform: translateY(-2px); }
+    .btn-secondary {
+      background: transparent;
+      color: var(--navy);
+      padding: 0.85rem 2rem;
+      border-radius: 100px;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none;
+      border: 2px solid var(--navy);
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: var(--yellow); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      animation: fadeUp 0.6s ease 0.4s both;
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2rem; font-weight: 800;
+      color: var(--navy);
+    }
+    .stat-num span { color: var(--coral); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.2rem; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 5rem 4rem; }
+    .section-label {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 0.75rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      color: var(--navy);
+      margin-bottom: 3rem;
+    }
+    .section-title span { color: var(--teal); }
+
+    /* ── ABOUT ── */
+    #about { background: var(--navy); color: white; }
+    #about .section-label { color: var(--yellow); }
+    #about .section-title { color: white; }
+    #about .section-title span { color: var(--teal); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .about-text p {
+      font-size: 1.05rem; line-height: 1.8;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 1.2rem;
+    }
+    .about-text p strong { color: var(--yellow); font-weight: 500; }
+    .about-cards { display: flex; flex-direction: column; gap: 1rem; }
+    .about-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 1.25rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .about-card:hover { background: rgba(255,255,255,0.1); transform: translateX(6px); }
+    .about-card-icon {
+      width: 44px; height: 44px;
+      background: var(--yellow);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem; flex-shrink: 0;
+    }
+    .about-card-text strong { display: block; color: white; font-size: 0.95rem; margin-bottom: 0.15rem; }
+    .about-card-text span { color: rgba(255,255,255,0.5); font-size: 0.82rem; }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--cream); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+    .project-card {
+      background: white;
+      border: 2px solid var(--navy);
+      border-radius: 20px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .project-card:hover { transform: translateY(-6px); box-shadow: 8px 8px 0 var(--navy); }
+    .project-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 5px;
+    }
+    .project-card.yellow::before { background: var(--yellow); }
+    .project-card.coral::before { background: var(--coral); }
+    .project-card.teal::before { background: var(--teal); }
+    .project-card.purple::before { background: #A78BFA; }
+    .project-tag {
+      display: inline-block;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 100px;
+      margin-bottom: 1rem;
+    }
+    .tag-yellow { background: #FFF3B0; color: #92700A; }
+    .tag-coral { background: #FFE4E4; color: #C0392B; }
+    .tag-teal { background: #DFFAF4; color: #007A62; }
+    .tag-purple { background: #EDE9FE; color: #5B21B6; }
+    .project-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.15rem;
+      color: var(--navy); margin-bottom: 0.75rem;
+    }
+    .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.25rem; }
+    .project-bullets { list-style: none; }
+    .project-bullets li {
+      font-size: 0.85rem; color: var(--text);
+      padding: 0.3rem 0;
+      padding-left: 1.1rem;
+      position: relative;
+      line-height: 1.6;
+    }
+    .project-bullets li::before {
+      content: '→';
+      position: absolute; left: 0;
+      color: var(--coral); font-size: 0.8rem;
+    }
+    .project-date {
+      font-size: 0.75rem; color: var(--muted);
+      margin-top: 1rem;
+      font-style: italic;
+    }
+
+    /* ── SKILLS ── */
+    #skills { background: var(--mint); }
+    .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .skill-group { }
+    .skill-group-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .skill-group-title span {
+      background: var(--navy);
+      color: white;
+      width: 28px; height: 28px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+    }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+    .pill {
+      padding: 0.45rem 1rem;
+      border-radius: 100px;
+      font-size: 0.85rem; font-weight: 500;
+      border: 2px solid var(--navy);
+      background: white;
+      color: var(--navy);
+      transition: all 0.2s;
+      cursor: default;
+    }
+    .pill:hover { background: var(--navy); color: white; transform: scale(1.05); }
+    .pill.accent { background: var(--yellow); border-color: var(--navy); }
+    .pill.accent:hover { background: var(--navy); color: white; }
+
+    .cert-strip {
+      margin-top: 3rem;
+      background: var(--navy);
+      border-radius: 20px;
+      padding: 2rem 2.5rem;
+      display: flex; gap: 2rem; flex-wrap: wrap; align-items: center;
+    }
+    .cert-item {
+      display: flex; align-items: center; gap: 0.75rem;
+    }
+    .cert-badge {
+      width: 42px; height: 42px;
+      background: var(--yellow);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; flex-shrink: 0;
+    }
+    .cert-text strong { display: block; color: white; font-size: 0.9rem; }
+    .cert-text span { color: rgba(255,255,255,0.5); font-size: 0.78rem; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--yellow); }
+    #contact .section-title { color: var(--navy); }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .contact-left p { font-size: 1.05rem; line-height: 1.8; color: rgba(13,27,42,0.7); margin-bottom: 2rem; }
+    .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+    .contact-link {
+      display: flex; align-items: center; gap: 1rem;
+      background: white;
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      padding: 1rem 1.5rem;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 500;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .contact-link:hover { transform: translateX(6px); box-shadow: 4px 4px 0 var(--navy); }
+    .contact-link-icon { font-size: 1.3rem; }
+    .contact-card {
+      background: var(--navy);
+      border-radius: 24px;
+      padding: 2.5rem;
+      color: white;
+    }
+    .contact-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 700; font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+    .contact-card p { color: rgba(255,255,255,0.6); font-size: 0.9rem; margin-bottom: 1.5rem; line-height: 1.6; }
+    .contact-detail { display: flex; flex-direction: column; gap: 0.75rem; }
+    .detail-row { display: flex; align-items: center; gap: 0.75rem; }
+    .detail-row span:first-child { font-size: 1.1rem; }
+    .detail-row a, .detail-row span:last-child { color: var(--yellow); font-size: 0.9rem; text-decoration: none; }
+    .detail-row a:hover { text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.82rem;
+    }
+    footer strong { color: white; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      #hero { padding: 6rem 1.5rem 3rem; }
+      .about-grid, .skills-layout, .contact-layout { grid-template-columns: 1fr; gap: 2rem; }
+      .hero-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Phuc<span>.</span>Ta</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-shape shape1"></div>
+    <div class="hero-bg-shape shape2"></div>
+    <div class="hero-bg-shape shape3"></div>
+    <div class="hero-content">
+      <div class="hero-tag">🎓 Finance · Fordham University · Class of 2026</div>
+      <h1 class="hero-name">Hong <span class="highlight">Phuc</span><br>Ta</h1>
+      <p class="hero-subtitle">
+        Finance student specializing in <strong>Alternative Investments</strong> — building expertise across private equity, hedge funds, equity research, and portfolio construction.
+      </p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-secondary">Get in Touch</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">3.86<span>/4</span></div>
+          <div class="stat-label">GPA</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">CFA<span> L1</span></div>
+          <div class="stat-label">Passed Oct 2025</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">5<span>+</span></div>
+          <div class="stat-label">Finance Projects</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">Who I Am</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title">Finance meets <span>curiosity</span></h2>
+        <p>
+          I'm Phuc, a <strong>Finance student at Fordham's Gabelli School of Business</strong> with a concentration in Alternative Investments. I'm passionate about understanding what drives markets — from macro trends to company-level fundamentals.
+        </p>
+        <p>
+          I've worked on real-world projects spanning <strong>LBO modeling, equity research, hedge fund allocation</strong>, and portfolio construction. I passed <strong>CFA Level 1</strong> in October 2025 and continue to build my technical toolkit daily.
+        </p>
+        <p>
+          Outside of finance, I'm a soccer captain, fluent in Vietnamese and English, and love exploring FX trading on the side.
+        </p>
+      </div>
+      <div class="about-cards">
+        <div class="about-card">
+          <div class="about-card-icon">🎓</div>
+          <div class="about-card-text">
+            <strong>Fordham University — Gabelli School</strong>
+            <span>B.S. Finance · Alternative Investments · GPA 3.86 · May 2026</span>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">📊</div>
+          <div class="about-card-text">
+            <strong>CFA Level 1 — Passed</strong>
+            <span>October 2025</span>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">💡</div>
+          <div class="about-card-text">
+            <strong>Relevant Coursework</strong>
+            <span>Private Equity · Portfolio Management · Hedge Fund Investment · Financial Modeling</span>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon">⚽</div>
+          <div class="about-card-text">
+            <strong>Beyond Finance</strong>
+            <span>Soccer Captain · Stock Market Analysis · FX Trading · Swimming</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">Experience & Projects</div>
+    <h2 class="section-title">What I've <span>built & analyzed</span></h2>
+    <div class="projects-grid">
+
+      <div class="project-card coral">
+        <span class="project-tag tag-coral">Private Equity</span>
+        <div class="project-title">Organon & Co — LBO Analysis</div>
+        <p class="project-desc">Full leveraged buyout analysis identifying a compelling target and modeling the complete transaction.</p>
+        <ul class="project-bullets">
+          <li>Built LBO model with sources & uses, debt schedules, operational projections, IRR & MOIC</li>
+          <li>Performed sensitivity and scenario analysis across exit strategies</li>
+          <li>Delivered 10-page investment report and group presentation</li>
+        </ul>
+        <div class="project-date">Jan 2025 – Jun 2025</div>
+      </div>
+
+      <div class="project-card teal">
+        <span class="project-tag tag-teal">Equity Research</span>
+        <div class="project-title">NextEra Energy — Research Report</div>
+        <p class="project-desc">Deep-dive equity research on NextEra Energy including full DCF valuation and investment thesis.</p>
+        <ul class="project-bullets">
+          <li>Built DCF model with regression analysis; estimated intrinsic value</li>
+          <li>Assessed competitive landscape and macro factors for NEE</li>
+          <li>Wrote comprehensive report with risk analysis and buy/sell recommendation</li>
+        </ul>
+        <div class="project-date">Jan 2025 – Jun 2025</div>
+      </div>
+
+      <div class="project-card yellow">
+        <span class="project-tag tag-yellow">Hedge Funds</span>
+        <div class="project-title">Hedge Fund Allocation — $10–20B Portfolio</div>
+        <p class="project-desc">Designed an institutional hedge fund portfolio for a pension/endowment using quantitative screening.</p>
+        <ul class="project-bullets">
+          <li>Screened managers via Preqin using Sharpe ratio, drawdown, AUM, and track record</li>
+          <li>Built diversified portfolio across macro, L/S equity, relative value, event-driven strategies</li>
+          <li>Analyzed risk-adjusted returns and cross-strategy correlations</li>
+        </ul>
+        <div class="project-date">Sep 2025 – Dec 2025</div>
+      </div>
+
+      <div class="project-card purple">
+        <span class="project-tag tag-purple">Alternatives</span>
+        <div class="project-title">Alternative Investments Portfolio</div>
+        <p class="project-desc">Constructed and monitored a live alternatives portfolio benchmarked against traditional allocations.</p>
+        <ul class="project-bullets">
+          <li>Evaluated ETFs & mutual funds across commodities, real estate, PE, private credit</li>
+          <li>Benchmarked vs. 60/40 and 40/40/20 portfolio allocations</li>
+          <li>Ongoing monitoring of performance and risk metrics</li>
+        </ul>
+        <div class="project-date">Jan 2026 – Present</div>
+      </div>
+
+      <div class="project-card coral">
+        <span class="project-tag tag-coral">Consulting</span>
+        <div class="project-title">Costco — Consulting Challenge</div>
+        <p class="project-desc">Identified strategic challenges for Costco and developed data-backed recommendations.</p>
+        <ul class="project-bullets">
+          <li>Analyzed financial statements including revenue trends and cost structures</li>
+          <li>Recommended inventory optimization and membership retention strategies</li>
+          <li>Delivered 10-page implementation report with financial analysis</li>
+        </ul>
+        <div class="project-date">Sep 2023 – Dec 2023</div>
+      </div>
+
+      <div class="project-card teal">
+        <span class="project-tag tag-teal">Case Competition</span>
+        <div class="project-title">Capital One × CFA Case Competition</div>
+        <p class="project-desc">Developed an AI-powered banking concept for Capital One with full market and feasibility analysis.</p>
+        <ul class="project-bullets">
+          <li>Proposed AI integration to automate banking support functions</li>
+          <li>Conducted competitive analysis and customer surveys</li>
+          <li>Presented business case with market sizing and go-to-market strategy</li>
+        </ul>
+        <div class="project-date">Jan 2024 – Mar 2024</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="section-label">Toolkit</div>
+    <h2 class="section-title">Skills & <span>Expertise</span></h2>
+    <div class="skills-layout">
+      <div>
+        <div class="skill-group">
+          <div class="skill-group-title"><span>💼</span> Finance & Investing</div>
+          <div class="skill-pills">
+            <span class="pill accent">LBO Modeling</span>
+            <span class="pill accent">DCF Valuation</span>
+            <span class="pill">Equity Research</span>
+            <span class="pill">Hedge Fund Strategies</span>
+            <span class="pill">Portfolio Construction</span>
+            <span class="pill">Private Equity</span>
+            <span class="pill">Alternative Investments</span>
+            <span class="pill">Sensitivity Analysis</span>
+            <span class="pill">Risk Analysis</span>
+            <span class="pill">FX Trading</span>
+          </div>
+        </div>
+        <br/>
+        <div class="skill-group">
+          <div class="skill-group-title"><span>🌐</span> Languages</div>
+          <div class="skill-pills">
+            <span class="pill">Vietnamese (Native)</span>
+            <span class="pill">English (Fluent)</span>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group">
+          <div class="skill-group-title"><span>💻</span> Technical</div>
+          <div class="skill-pills">
+            <span class="pill accent">Microsoft Excel</span>
+            <span class="pill">Tableau</span>
+            <span class="pill">Python</span>
+            <span class="pill">C++</span>
+            <span class="pill">Bloomberg Terminal</span>
+            <span class="pill">Preqin</span>
+            <span class="pill">PowerPoint</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="cert-strip">
+      <div class="cert-item">
+        <div class="cert-badge">📜</div>
+        <div class="cert-text">
+          <strong>CFA Level 1</strong>
+          <span>Passed · October 2025</span>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-badge">📈</div>
+        <div class="cert-text">
+          <strong>Bloomberg Market Concepts</strong>
+          <span>Certified</span>
+        </div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-badge">🏦</div>
+        <div class="cert-text">
+          <strong>Envestnet Institute on Campus</strong>
+          <span>Certified</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="section-label">Let's Connect</div>
+    <div class="contact-layout">
+      <div class="contact-left">
+        <h2 class="section-title">Say <span style="color:var(--coral)">hello</span> 👋</h2>
+        <p>I'm currently open to internship and full-time opportunities in finance — particularly in investment banking, private equity, asset management, or hedge funds.</p>
+        <div class="contact-links">
+          <a href="mailto:phucta2424@gmail.com" class="contact-link">
+            <span class="contact-link-icon">✉️</span>
+            <span>phucta2424@gmail.com</span>
+          </a>
+          <a href="tel:9148853763" class="contact-link">
+            <span class="contact-link-icon">📱</span>
+            <span>(914) 885-3763</span>
+          </a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <h3>Hong Phuc Ta</h3>
+        <p>Finance Student · Fordham University<br>Gabelli School of Business · Bronx, NY</p>
+        <div class="contact-detail">
+          <div class="detail-row">
+            <span>🎓</span>
+            <span>B.S. Finance — Alternative Investments, May 2026</span>
+          </div>
+          <div class="detail-row">
+            <span>📊</span>
+            <span>CFA Level 1 Passed · GPA 3.86</span>
+          </div>
+          <div class="detail-row">
+            <span>📍</span>
+            <span>Bronx, NY</span>
+          </div>
+          <div class="detail-row">
+            <span>✉️</span>
+            <a href="mailto:phucta2424@gmail.com">phucta2424@gmail.com</a>
